@@ -19,7 +19,7 @@ export default function Navbar() {
   }, [open])
   const close = () => setOpen(false)
   return <header className="site-header"><div className="container header-inner">
-    <Link to="/" aria-label="Indie Bliss home" onClick={close}><Brand /></Link>
+    <Link to="/" aria-label="IndiBliss home" onClick={close}><Brand /></Link>
     <nav id="navigation" aria-label="Main navigation" className={`navigation ${open ? 'navigation--open' : ''}`}>
       {navigation.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'} onClick={close} className={item.path === '/contact' ? 'button button--outline' : undefined}>{item.label}</NavLink>)}
     </nav>

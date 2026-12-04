@@ -34,8 +34,8 @@ export default function EnquiryForm() {
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) { event.currentTarget.elements.namedItem(Object.keys(nextErrors)[0])?.focus(); return }
-    const subject = values.subject.trim() || `Indie Bliss ${values.type}`
-    const body = [`Indie Bliss enquiry`, `Name: ${values.name.trim()}`, `Email: ${values.email.trim()}`, `Phone: ${values.phone.trim()}`, `Enquiry type: ${values.type}`, ...(values.subject.trim() ? [`Subject: ${values.subject.trim()}`] : []), '', values.message.trim()].join('\n')
+    const subject = values.subject.trim() || `IndiBliss ${values.type}`
+    const body = [`IndiBliss enquiry`, `Name: ${values.name.trim()}`, `Email: ${values.email.trim()}`, `Phone: ${values.phone.trim()}`, `Enquiry type: ${values.type}`, ...(values.subject.trim() ? [`Subject: ${values.subject.trim()}`] : []), '', values.message.trim()].join('\n')
     const whatsapp = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(body)}`
     const email = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setLinks({ whatsapp, email })

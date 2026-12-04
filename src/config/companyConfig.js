@@ -3,7 +3,7 @@ import animeshPhoto from '../assets/founders/founder-photo-1.jpeg'
 import amanPhoto from '../assets/founders/founder-photo-2.jpeg'
 
 export const company = {
-  brand: 'Indie Bliss', name: 'ANA GLOBAL HYDRATION', tagline: 'Drink Pure... Live Better...', headline: 'PURE BY NATURE',
+  brand: 'IndiBliss', name: 'ANA GLOBAL HYDRATION', tagline: 'Drink Pure... Live Better...', headline: 'PURE BY NATURE',
   description: 'Packaged drinking water manufactured and marketed by ANA GLOBAL HYDRATION.',
   constitution: 'Partnership', industry: 'Packaged Drinking Water', location: 'Shamgarh, Mandsaur, Madhya Pradesh, India',
   email: 'anaglobalhydration@gmail.com', phone: '+91 8458894162', phoneLink: '+918458894162', whatsapp: '918458894162',

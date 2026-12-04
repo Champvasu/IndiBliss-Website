@@ -1,4 +1,4 @@
-# Indie Bliss image asset audit
+# IndiBliss image asset audit
 
 Scope: project workspace, including `src` and the generated `dist` output; `node_modules` is excluded because it contains installed third-party dependencies rather than project assets. Original upload names below come from the supplied attachments; current project filenames were assigned when they were copied into the workspace. Dimensions are in pixels.
 

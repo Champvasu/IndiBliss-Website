@@ -1,6 +1,6 @@
-# Indie Bliss website
+# IndiBliss website
 
-Frontend-only company profile and product showcase for Indie Bliss, manufactured and marketed by ANA GLOBAL HYDRATION.
+Frontend-only company profile and product showcase for IndiBliss, manufactured and marketed by ANA GLOBAL HYDRATION.
 
 ## Commands
 
