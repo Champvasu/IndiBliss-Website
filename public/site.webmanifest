@@ -1,0 +1,26 @@
+{
+  "name": "IndiBliss | Pure by Nature",
+  "short_name": "IndiBliss",
+  "description": "IndiBliss packaged drinking water by ANA GLOBAL HYDRATION.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e6f4fb",
+  "theme_color": "#173A81",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

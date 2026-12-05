@@ -1,24 +1,34 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
 export default function PageMetadata({ title, description }) {
+  const { pathname } = useLocation()
   useEffect(() => {
-    const meta = document.querySelector('meta[name="description"]')
-    const previousTitle = document.title
-    const previousDescription = meta?.getAttribute('content')
-    const ogTitle = document.querySelector('meta[property="og:title"]')
-    const ogDescription = document.querySelector('meta[property="og:description"]')
-    const previousOgTitle = ogTitle?.getAttribute('content')
-    const previousOgDescription = ogDescription?.getAttribute('content')
-    document.title = title
-    if (meta) meta.setAttribute('content', description)
-    if (ogTitle) ogTitle.setAttribute('content', title)
-    if (ogDescription) ogDescription.setAttribute('content', description)
-    return () => {
-      document.title = previousTitle
-      if (meta && previousDescription != null) meta.setAttribute('content', previousDescription)
-      if (ogTitle && previousOgTitle != null) ogTitle.setAttribute('content', previousOgTitle)
-      if (ogDescription && previousOgDescription != null) ogDescription.setAttribute('content', previousOgDescription)
+    const canonicalUrl = new URL(pathname, 'https://indibliss.onrender.com').href
+    const setMeta = (selector, content) => {
+      let element = document.querySelector(selector)
+      if (!element) {
+        element = document.createElement('meta')
+        const [attributeName, attributeValue] = selector.match(/\[([^=]+)=\"([^\"]+)\"\]/).slice(1)
+        element.setAttribute(attributeName, attributeValue)
+        document.head.appendChild(element)
+      }
+      element.setAttribute('content', content)
     }
-  }, [title, description])
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    document.title = title
+    canonical.setAttribute('href', canonicalUrl)
+    setMeta('meta[name="description"]', description)
+    setMeta('meta[property="og:title"]', title)
+    setMeta('meta[property="og:description"]', description)
+    setMeta('meta[property="og:url"]', canonicalUrl)
+    setMeta('meta[name="twitter:title"]', title)
+    setMeta('meta[name="twitter:description"]', description)
+  }, [pathname, title, description])
   return null
 }
