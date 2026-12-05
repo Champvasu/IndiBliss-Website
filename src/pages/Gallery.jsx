@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 const items = [
   ...products.map(product => ({ image: product.image, title: product.name, alt: `${product.name} packaged drinking water bottle`, category: 'Bottle Products' })),
-  ...company.founders.filter(founder => founder.image).map(founder => ({ image: founder.image, title: founder.name, alt: `${founder.name}, Founder of IndiBliss`, category: 'Founders' })),
+  ...company.founders.filter(founder => founder.image).map(founder => ({ image: founder.image, title: founder.name, alt: founder.alt ?? `${founder.name}, Founder of IndiBliss`, category: 'Founders' })),
 ]
 const categories = ['All', ...new Set(items.map(item => item.category))]
 
